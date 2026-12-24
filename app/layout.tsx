@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { DM_Sans, Fraunces, Bebas_Neue } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { baseOpenGraph } from './shared-metadata';
 import { LangProvider } from '@/context/LangContext';
@@ -8,23 +8,28 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import IntroMusical from '@/components/IntroMusical';
 
-const dmSans = DM_Sans({
+// Fuentes locales: así el build no depende de que Google Fonts responda.
+const dmSans = localFont({
   variable: '--font-dm-sans',
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  src: './fonts/DMSans-latin.woff2',
+  weight: '300 700',
+  style: 'normal',
 });
 
-const fraunces = Fraunces({
+const fraunces = localFont({
   variable: '--font-fraunces',
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
+  src: [
+    { path: './fonts/Fraunces-latin.woff2', weight: '100 900', style: 'normal' },
+    { path: './fonts/Fraunces-Italic-latin.woff2', weight: '100 900', style: 'italic' },
+  ],
+  adjustFontFallback: 'Times New Roman',
 });
 
-const bebasNeue = Bebas_Neue({
+const bebasNeue = localFont({
   variable: '--font-bebas',
-  subsets: ['latin'],
+  src: './fonts/BebasNeue-latin.woff2',
   weight: '400',
+  style: 'normal',
 });
 
 export const metadata: Metadata = {
